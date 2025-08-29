@@ -1,26 +1,33 @@
 {
-  "name": "tatd-frontend",
-  "version": "1.0.0",
-  "description": "TATD module frontend build tools",
-  "scripts": {
-    "build-css": "tailwindcss -i ./addons/tatd/static/src/scss/custom.scss -o ./addons/tatd/static/src/scss/tailwind.css --minify",
-    "dev:watch": "tailwindcss -i ./addons/tatd/static/src/scss/custom.scss -o ./addons/tatd/static/src/scss/tailwind.css --watch",
-    "dev:build": "tailwindcss -i ./addons/tatd/static/src/scss/custom.scss -o ./addons/tatd/static/src/scss/tailwind.css",
-    "clean": "rm -f ./addons/tatd/static/src/scss/tailwind.css",
-    "dev": "npm run dev:watch",
-    "build": "npm run build-css"
-  },
-  "devDependencies": {
-    "tailwindcss": "^3.4.0"
-  },
-  "dependencies": {
-    "chart.js": "^4.5.0"
-  },
-  "keywords": [
-    "odoo",
-    "tailwind",
-    "frontend"
-  ],
-  "author": "",
-  "license": "MIT"
+    "name": "tatd-frontend",
+    "version": "1.0.0",
+    "description": "TATD module frontend build tools",
+    "scripts": {
+        "build-css": "tailwindcss -i ./addons/tatd/static/src/scss/custom.scss -o ./addons/tatd/static/src/scss/tailwind.css --minify",
+        "dev:watch": "tailwindcss -i ./addons/tatd/static/src/scss/custom.scss -o ./addons/tatd/static/src/scss/tailwind.css --watch",
+        "dev:build": "tailwindcss -i ./addons/tatd/static/src/scss/custom.scss -o ./addons/tatd/static/src/scss/tailwind.css",
+        "clean": "rm -f ./addons/tatd/static/src/scss/tailwind.css",
+        "dev": "npm run dev:watch",
+        "build": "npm run build-css",
+        "browser-sync": "browser-sync start --config bs-config.js",
+        "watch:files": "chokidar \"addons/tatd/**/*.{js,xml,py,scss,css}\" -c \"browser-sync reload\"",
+        "dev:full": "concurrently \"npm run dev:watch\" \"npm run browser-sync\" \"npm run watch:files\"",
+        "dev:odoo": "npm run dev:full"
+    },
+    "devDependencies": {
+        "browser-sync": "^3.0.4",
+        "chokidar-cli": "^3.0.0",
+        "concurrently": "^9.2.1",
+        "tailwindcss": "^3.4.0"
+    },
+    "dependencies": {
+        "chart.js": "^4.5.0"
+    },
+    "keywords": [
+        "odoo",
+        "tailwind",
+        "frontend"
+    ],
+    "author": "",
+    "license": "MIT"
 }

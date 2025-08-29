@@ -21,7 +21,8 @@ export class TatdDashboard extends Component {
         DashboardRightSide,
     };
 
-    static template = xml`
+    // prettier-ignore
+    static template = xml /*html */`
         <div class="tatd-scope">
             <!-- Dashboard with background image -->
             <div class="tw-h-screen tw-overflow-auto tw-bg-cover tw-bg-center tw-bg-no-repeat" 
